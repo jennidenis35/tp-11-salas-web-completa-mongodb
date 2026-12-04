@@ -1,0 +1,197 @@
+
+<section class="cabecera-pagina">
+
+    <span class="etiqueta-azul">
+        <%= seccion %>
+    </span>
+
+    <h1>Editar reserva</h1>
+
+    <p>
+        Modificá los datos de la reserva seleccionada.
+        Todos los campos son obligatorios.
+    </p>
+
+</section>
+
+
+<section class="formulario-contenedor">
+
+    <% if (error) { %>
+
+        <div class="mensaje-error" role="alert">
+            <strong>No pudimos actualizar la reserva.</strong>
+            <span><%= error %></span>
+        </div>
+
+    <% } %>
+
+
+    <form
+        action="/reservas/<%= reserva._id %>/editar"
+        method="POST"
+        class="formulario-reserva"
+    >
+
+        <div class="campo campo-completo">
+
+            <label for="estudiante">
+                Nombre del estudiante
+            </label>
+
+            <input
+                type="text"
+                id="estudiante"
+                name="estudiante"
+                value="<%= datos.estudiante ?? '' %>"
+                required
+            >
+
+        </div>
+
+
+        <div class="campo campo-completo">
+
+            <label for="email">
+                Correo electrónico
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<%= datos.email ?? '' %>"
+                required
+            >
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="sala">
+                Sala
+            </label>
+
+            <select id="sala" name="sala" required>
+
+                <% salasPermitidas.forEach((sala) => { %>
+
+                    <option
+                        value="<%= sala %>"
+                        <%= datos.sala === sala ? "selected" : "" %>
+                    >
+                        <%= sala %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="fecha">
+                Fecha
+            </label>
+
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                value="<%= datos.fecha ? new Date(datos.fecha).toISOString().slice(0, 10) : '' %>"
+                required
+            >
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="turno">
+                Turno
+            </label>
+
+            <select id="turno" name="turno" required>
+
+                <% turnosPermitidos.forEach((turno) => { %>
+
+                    <option
+                        value="<%= turno %>"
+                        <%= datos.turno === turno ? "selected" : "" %>
+                    >
+                        <%= turno %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="personas">
+                Cantidad de personas
+            </label>
+
+            <input
+               type="number"
+               id="personas"
+               name="personas"
+               step="1"
+               value="<%= datos.personas ?? '' %>"
+               required
+            >
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="estado">
+                Estado de la reserva
+            </label>
+
+            <select id="estado" name="estado" required>
+
+                <% ["pendiente", "confirmada"].forEach((estado) => { %>
+
+                    <option
+                        value="<%= estado %>"
+                        <%= datos.estado === estado ? "selected" : "" %>
+                    >
+                        <%= estado.charAt(0).toUpperCase() + estado.slice(1) %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+        </div>
+
+
+        <div class="acciones-formulario campo-completo">
+
+            <button
+                type="submit"
+                class="boton boton-azul"
+            >
+                Guardar cambios
+            </button>
+
+            <a
+                href="/reservas/<%= reserva._id %>"
+                class="boton boton-claro"
+            >
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
